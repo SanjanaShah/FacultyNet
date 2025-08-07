@@ -77,7 +77,21 @@ app.layout = dbc.Container([
             ])
         ], width=6),
 
-        # Widget 3: Update Faculty Research Interest
+        # Widget 2: University Faculty Distribution
+        dbc.Col([
+            dbc.Card([
+                dbc.CardHeader([
+                    html.H4("Top Universities by Faculty Count", className="text-center mb-0")
+                ]),
+                dbc.CardBody([
+                    dcc.Graph(id="university-faculty-chart")
+                ])
+            ])
+        ], width=6),
+    ], className="mb-4"),
+
+    # Widget 3: Update Faculty Research Interest
+    dbc.Row([
         dbc.Col([
             dbc.Card([
                 dbc.CardHeader([
@@ -108,20 +122,6 @@ app.layout = dbc.Container([
         ], width=6),
     ], className="mb-4"),
 
-    # Widget 2: University Faculty Distribution
-    dbc.Row([
-        dbc.Col([
-            dbc.Card([
-                dbc.CardHeader([
-                    html.H4("Top Universities by Faculty Count", className="text-center mb-0")
-                ]),
-                dbc.CardBody([
-                    dcc.Graph(id="university-faculty-chart")
-                ])
-            ])
-        ], width=6),
-    ], className="mb-4"),
-
     # Auto-refresh interval
     dcc.Interval(
         id='interval-component',
@@ -130,11 +130,12 @@ app.layout = dbc.Container([
     )
 ], fluid=True)
 
-# Load year dropdown options
+# Widget 1: Top 10 Topics by Publications with Year Filter
 @callback(
     Output('year-dropdown', 'options'),
     [Input('interval-component', 'n_intervals')]
 )
+
 def load_year_dropdown(n):
     try:
         years = mysql.get_publication_years()
@@ -143,7 +144,6 @@ def load_year_dropdown(n):
         print(f"Error loading years: {e}")
         return []
 
-# Widget 1: Top 10 Topics by Publications with Year Filter
 @callback(
     Output('top-topics-table', 'data'),
     [Input('year-dropdown', 'value'),
@@ -182,7 +182,7 @@ def update_university_chart(n):
         print(f"Error updating university chart: {e}")
         return px.bar(title="Error loading data")
 
-# Load faculty dropdown
+# Widget 3: Update Faculty Research Interest
 @callback(
     Output('faculty-dropdown', 'options'),
     [Input('interval-component', 'n_intervals')]
@@ -195,13 +195,13 @@ def load_faculty_dropdown(n):
         print(f"Error loading faculty dropdown: {e}")
         return []
 
-# Widget 3: Update Faculty Research Interest
 @callback(
     Output('update-interest-result', 'children'),
     [Input('update-interest-btn', 'n_clicks')],
     [State('faculty-dropdown', 'value'),
      State('new-research-interest', 'value')]
 )
+
 def update_faculty_research_interest_callback(n_clicks, faculty_id, new_interest):
     if n_clicks == 0:
         return ""
@@ -224,5 +224,7 @@ if __name__ == '__main__':
     print("Try accessing the app at:")
     print("- http://localhost:8050")
     print("- http://127.0.0.1:8050")
+
+    mysql.add_year_check_constraint()
     
     app.run(debug=True, host='127.0.0.1', port=8050)
