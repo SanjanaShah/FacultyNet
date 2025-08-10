@@ -6,7 +6,7 @@ from mysql.connector import errorcode
 def db_connect():
     try:
         cnx = mysql.connector.connect(user='root', 
-                                      password='MyNewSecurePass123!', 
+                                      password='test_root', 
                                       database='academicworld')
     except mysql.connector.Error as err:
         if err.errno == errorcode.ER_ACCESS_DENIED_ERROR:
@@ -175,9 +175,14 @@ def update_faculty_research_interest(faculty_id, new_interest):
         db = db_connect()
         data_cursor = db.cursor()
         
+        # Clean the input by removing any 'Research Area:' prefix and extra whitespace
+        clean_interest = new_interest.strip()
+        if clean_interest.startswith('Research Area:'):
+            clean_interest = clean_interest[14:].strip()
+        
         # Update the research_interest field in the faculty table
         update_query = "UPDATE faculty SET research_interest = %s WHERE id = %s;"
-        data_cursor.execute(update_query, (new_interest, faculty_id))
+        data_cursor.execute(update_query, (clean_interest, faculty_id))
         
         db.commit()
         db.close()
@@ -187,5 +192,105 @@ def update_faculty_research_interest(faculty_id, new_interest):
     except Exception as e:
         print(f"Error updating faculty research interest: {e}")
         if 'db' in locals():
+            db.close()
+        return False
+
+def get_faculty_research_interest(faculty_id):
+    try:
+        db = db_connect()
+        data_cursor = db.cursor(dictionary=True)
+        
+        # Get the current research interest
+        query = "SELECT research_interest FROM faculty WHERE id = %s;"
+        data_cursor.execute(query, (faculty_id,))
+        result = data_cursor.fetchone()
+        
+        db.close()
+        
+        if result and 'research_interest' in result and result['research_interest']:
+            # Clean the research interest by removing any 'Research Area:' prefix and extra whitespace
+            interest = result['research_interest'].strip()
+            if interest.startswith('Research Area:'):
+                interest = interest[14:].strip()
+            return interest
+        return "No research interest set"
+        
+    except Exception as e:
+        print(f"Error fetching faculty research interest: {e}")
+        if 'db' in locals():
+            db.close()
+        return "Error loading research interest"
+
+
+def get_university_list():
+    try:
+        db = db_connect()
+        data_cursor = db.cursor()
+        
+        query = """
+            SELECT id, name 
+            FROM university 
+            WHERE name IS NOT NULL 
+                AND name != '' 
+                AND name != 'Name'
+                AND CHAR_LENGTH(name) > 2
+            ORDER BY name;
+        """
+        data_cursor.execute(query)
+        data = data_cursor.fetchall()
+        process_data = [{'id': row[0], 'name': row[1]} for row in data if row[1] and row[1].strip()]
+        db.close()
+        return process_data
+    except Exception as e:
+        print(f"Error getting university list: {e}")
+        if 'db' in locals():
+            db.close()
+        return []
+
+
+def get_faculty_university(faculty_id):
+    try:
+        db = db_connect()
+        data_cursor = db.cursor(dictionary=True)
+        
+        query = """
+            SELECT u.id, u.name 
+            FROM university u
+            JOIN faculty f ON u.id = f.university_id 
+            WHERE f.id = %s;
+        """
+        data_cursor.execute(query, (faculty_id,))
+        result = data_cursor.fetchone()
+        
+        db.close()
+        
+        if result:
+            return result['name']
+        return "No university set"
+        
+    except Exception as e:
+        print(f"Error fetching faculty university: {e}")
+        if 'db' in locals():
+            db.close()
+        return "Error loading university"
+
+
+def update_faculty_university(faculty_id, university_id):
+    try:
+        db = db_connect()
+        data_cursor = db.cursor()
+        
+        update_query = "UPDATE faculty SET university_id = %s WHERE id = %s;"
+        data_cursor.execute(update_query, (university_id, faculty_id))
+        
+        db.commit()
+        db.close()
+        print(f"Successfully updated university for faculty ID {faculty_id} to: {university_id}")
+        return True
+        
+    except Exception as e:
+        print(f"Error updating faculty university: {e}")
+        if 'db' in locals():
+            db.rollback()
             db.close()
         return False
