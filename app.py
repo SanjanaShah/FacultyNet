@@ -19,7 +19,7 @@ app = Dash(__name__, external_stylesheets = external_stylesheets)
 
 app.layout = dbc.Container([
     dbc.Row([
-        html.Div('Academic World Dashboard', className = "text-primary text-center fs-1 mb-4 mt-3")
+        html.Div('Collaboration Tool for Students and Faculty Across Universities', className = "text-primary text-center fs-1")
     ]),
 
     dbc.Row([
@@ -27,7 +27,7 @@ app.layout = dbc.Container([
         dbc.Col([
             dbc.Card([
                 dbc.CardHeader([
-                    html.H4("Top 10 Topics by Publications", className = "text-center mb-0"),
+                    html.H4("Top 10 Topics by Publications", className = "text-center"),
                     html.Small("(Data from MYSQL)", className = "text-muted")
                 ]),
                 dbc.CardBody([
@@ -35,8 +35,7 @@ app.layout = dbc.Container([
                         dbc.Label("Select Year:"),
                         dcc.Dropdown(
                             id = 'year-dropdown',
-                            placeholder = "Select a year (All Years if empty)...",
-                            className = "mb-3",
+                            placeholder = "Select a year (Default: All Years)",
                             clearable = True
                         ),
                         dash_table.DataTable(
@@ -50,20 +49,20 @@ app.layout = dbc.Container([
                             style_data_conditional = [
                                 {
                                     'if': {'row_index': 0},
-                                    'backgroundColor': '#FFD700',
+                                    'backgroundColor': '#00FF1B',
                                     'color': 'black',
                                     'fontWeight': 'bold'
                                 },
                                 {
                                     'if': {'row_index': 1},
-                                    'backgroundColor': '#C0C0C0',
+                                    'backgroundColor': '#00DC1B',
                                     'color': 'black',
                                     'fontWeight': 'bold'
                                 },
                                 {
                                     'if': {'row_index': 2},
-                                    'backgroundColor': '#CD7F32',
-                                    'color': 'white',
+                                    'backgroundColor': '#00AA1B',
+                                    'color': 'black',
                                     'fontWeight': 'bold'
                                 }
                             ],
@@ -83,7 +82,7 @@ app.layout = dbc.Container([
         dbc.Col([
             dbc.Card([
                 dbc.CardHeader([
-                    html.H4("Top Universities by Faculty Count", className = "text-center mb-0"),
+                    html.H4("Top Universities by Faculty Count", className = "text-center"),
                     html.Small("(Data from MYSQL)", className = "text-muted")
                 ]),
                 dbc.CardBody([
@@ -91,14 +90,14 @@ app.layout = dbc.Container([
                 ])
             ])
         ], width = 6),
-    ], className = "mb-4"),
+    ]),
 
     dbc.Row([
         # Widget 3: Update Faculty Research Interest (MySQL)
         dbc.Col([
             dbc.Card([
                 dbc.CardHeader([
-                    html.H4("Update Faculty Research Interest", className = "text-center mb-0"),
+                    html.H4("Update Faculty Research Interest", className = "text-center"),
                     html.Small("(Data from MYSQL)", className = "text-muted")
                 ]),
                 dbc.CardBody([
@@ -107,7 +106,6 @@ app.layout = dbc.Container([
                         dcc.Dropdown(
                             id = "faculty-dropdown",
                             placeholder = "Select a faculty member...",
-                            className = "mb-2",
                             searchable = True,
                             optionHeight = 50
                         ),
@@ -312,55 +310,46 @@ app.layout = dbc.Container([
     Output('year-dropdown', 'options'),
     [Input('interval-component', 'n_intervals')]
 )
+
 def load_year_dropdown(n):
-    try:
-        years = mysql.get_publication_years()
-        return [{'label': str(year), 'value': year} for year in sorted(years, reverse = True)]
-    except Exception as e:
-        print(f"Error loading years: {e}")
-        return []
+    ret_list = []
+    for year in sorted(mysql.get_publication_years(), reverse = True):
+        ret_list += [{'label': str(year), 'value': year}]
+    return ret_list
 
 @callback(
     Output('top-topics-table', 'data'),
     [Input('year-dropdown', 'value'),
      Input('interval-component', 'n_intervals')]
 )
+
 def update_top_topics_table(selected_year, n):
-    try:
-        data = mysql.get_top_topics_by_publications_with_year(selected_year)
-        # Add ranking
-        for i, row in enumerate(data):
-            row['rank'] = i + 1
-        return data
-    except Exception as e:
-        print(f"Error updating top topics table: {e}")
-        return []
+    data = mysql.get_top_topics_by_publications_with_year(selected_year)
+    for i, row in enumerate(data):
+        row['rank'] = i + 1
+    return data
 
 # Widget 2: University Faculty Chart (MySQL)
 @callback(
     Output('university-faculty-chart', 'figure'),
     [Input('interval-component', 'n_intervals')]
 )
+
 def update_university_chart(n):
-    try:
-        data = mysql.get_university_faculty_counts()
-        df = pd.DataFrame(data)
-        if not df.empty:
-            fig = px.bar(df, x = 'university', y = 'faculty_count', 
-                        title = "Faculty Distribution by University",
-                        labels = {'faculty_count': 'Number of Faculty', 'university': 'University'})
-            
-            fig.update_layout(
-                height=400,
-                xaxis_tickangle=-45,
-                xaxis={'categoryorder': 'total descending'}
-            )
-            return fig
-        else:
-            return px.bar(title = "No data available")
-    except Exception as e:
-        print(f"Error updating university chart: {e}")
-        return px.bar(title = "Error loading data")
+    df = pd.DataFrame(mysql.get_university_faculty_counts())
+    if not df.empty:
+        fig = px.bar(df, x = 'university', y = 'faculty_count', 
+                     title = "Faculty Distribution by University",
+                     labels = {'faculty_count': 'Number of Faculty', 'university': 'University'})
+        
+        fig.update_layout(
+            height=500,
+            xaxis_tickangle=-60,
+            xaxis={'categoryorder': 'total descending'}
+        )
+        return fig
+    else:
+        return px.bar(title = "No data available")
 
 # Widget 3: Update Faculty Research Interest (MySQL)
 @callback(
@@ -368,12 +357,10 @@ def update_university_chart(n):
     [Input('interval-component', 'n_intervals')]
 )
 def load_faculty_dropdown(n):
-    try:
-        faculty_list = mysql.get_faculty_list()
-        return [{'label': f['name'], 'value': f['id']} for f in faculty_list]
-    except Exception as e:
-        print(f"Error loading faculty dropdown: {e}")
-        return []
+    ret_list = []
+    for f in mysql.get_faculty_list():
+        ret_list += [{'label': f['name'], 'value': f['id']}]
+    return ret_list
 
 @callback(
     Output('current-research-interest', 'children'),
@@ -382,12 +369,11 @@ def load_faculty_dropdown(n):
 def update_current_research_interest(faculty_id):
     if not faculty_id:
         return "Select a faculty member to view their current research interest"
-    try:
-        interest = mysql.get_faculty_research_interest(faculty_id)
-        return interest if interest else "No research interest set"
-    except Exception as e:
-        print(f"Error loading research interest: {e}")
-        return "Error loading research interest"
+    interest = mysql.get_faculty_research_interest(faculty_id)
+    if interest:
+        return interest
+    else:
+        return "No Research Interest set"
 
 @callback(
     [Output('update-interest-result', 'children'),
@@ -395,64 +381,55 @@ def update_current_research_interest(faculty_id):
     [Input('update-interest-btn', 'n_clicks')],
     [State('faculty-dropdown', 'value'),
      State('new-research-interest', 'value')],
-    prevent_initial_call=True
+    prevent_initial_call = True
 )
 def update_faculty_research_interest_callback(n_clicks, faculty_id, new_interest):
     if n_clicks == 0:
         return "", dash.no_update
 
-    if not all([faculty_id, new_interest]):
-        return dbc.Alert("Please select faculty and enter research interest", color = "warning"), dash.no_update
+    success = mysql.update_faculty_research_interest(faculty_id, new_interest.strip())
+    if success:
+        updated_interest = mysql.get_faculty_research_interest(faculty_id)
+        return dbc.Alert("Research interest updated successfully!", color = "success"), updated_interest
+    else:
+        return dbc.Alert("Failed to update research interest", color = "danger"), dash.no_update
 
-    try:
-        success = mysql.update_faculty_research_interest(faculty_id, new_interest.strip())
-        if success:
-            # Get the updated research interest
-            updated_interest = mysql.get_faculty_research_interest(faculty_id)
-            return dbc.Alert("Research interest updated successfully!", color = "success"), updated_interest
-        else:
-            return dbc.Alert("Failed to update research interest", color = "danger"), dash.no_update
-    except Exception as e:
-        return dbc.Alert(f"Error: {str(e)}", color = "danger"), dash.no_update
-
-# Widget 4: Update Faculty University (MySQL) Callbacks
+# Widget 4: Update Faculty University (MySQL)
 @callback(
     Output('faculty-university-dropdown', 'options'),
     [Input('interval-component', 'n_intervals')]
 )
+
 def load_faculty_university_dropdown(n):
-    try:
-        faculty_list = mysql.get_faculty_list()
-        return [{'label': f['name'], 'value': f['id']} for f in faculty_list]
-    except Exception as e:
-        print(f"Error loading faculty dropdown: {e}")
-        return []
+    ret_list = []
+    for f in mysql.get_faculty_list():
+        ret_list += [{'label': f['name'], 'value': f['id']}]
+    return ret_list
 
 @callback(
     Output('current-university', 'children'),
     [Input('faculty-university-dropdown', 'value')]
 )
+
 def update_current_university(faculty_id):
     if not faculty_id:
         return "Select a faculty member to view their current university"
-    try:
-        university = mysql.get_faculty_university(faculty_id)
-        return university if university else "No university set"
-    except Exception as e:
-        print(f"Error loading university: {e}")
-        return "Error loading university"
+    university = mysql.get_faculty_university(faculty_id)
+    if university:
+        return university
+    else:
+        return "No University set"
 
 @callback(
     Output('new-university', 'options'),
     [Input('interval-component', 'n_intervals')]
 )
+
 def load_university_dropdown(n):
-    try:
-        university_list = mysql.get_university_list()
-        return [{'label': u['name'], 'value': u['id']} for u in university_list]
-    except Exception as e:
-        print(f"Error loading university dropdown: {e}")
-        return []
+    ret_list = []
+    for uni in mysql.get_university_list():
+        ret_list += [{'label': uni['name'], 'value': uni['id']}]
+    return ret_list
 
 @callback(
     [Output('update-university-result', 'children'),
@@ -460,87 +437,71 @@ def load_university_dropdown(n):
     [Input('update-university-btn', 'n_clicks')],
     [State('faculty-university-dropdown', 'value'),
      State('new-university', 'value')],
-    prevent_initial_call=True
+    prevent_initial_call = True
 )
+
 def update_faculty_university_callback(n_clicks, faculty_id, university_id):
     if n_clicks == 0:
         return "", dash.no_update
 
-    if not all([faculty_id, university_id]):
-        return dbc.Alert("Please select both faculty and university", color="warning"), dash.no_update
-
-    try:
-        success = mysql.update_faculty_university(faculty_id, university_id)
-        if success:
-            # Get the updated university name
-            updated_university = mysql.get_faculty_university(faculty_id)
-            return dbc.Alert("University updated successfully!", color="success"), updated_university
-        else:
-            return dbc.Alert("Failed to update university", color="danger"), dash.no_update
-    except Exception as e:
-        return dbc.Alert(f"Error: {str(e)}", color="danger"), dash.no_update
-
+    success = mysql.update_faculty_university(faculty_id, university_id)
+    if success:
+        updated_university = mysql.get_faculty_university(faculty_id)
+        return dbc.Alert("University updated successfully!", color="success"), updated_university
+    else:
+        return dbc.Alert("Failed to update university", color="danger"), dash.no_update
 
 # Widget 5: Top Faculty by Keyword (MongoDB)
 @callback(
     Output('keyword-dropdown', 'options'),
     [Input('interval-component', 'n_intervals')]
 )
+
 def load_keyword_dropdown(n):
-    try:
-        keywords = mongodb.get_all_keywords()
-        return [{'label': keyword, 'value': keyword} for keyword in keywords]
-    except Exception as e:
-        print(f"Error loading keywords: {e}")
-        return []
+    ret_list = []
+    for keyword in mongodb.get_all_keywords():
+        ret_list += [{'label': keyword, 'value': keyword}]
+    return ret_list
 
 @callback(
     [Output('top-faculty-table', 'data'),
      Output('keyword-stats', 'children')],
     [Input('keyword-dropdown', 'value')]
 )
+
 def update_faculty_by_keyword(selected_keyword):
-    if not selected_keyword:
-        return [], ""
-    
-    try:
-        faculty_data = mongodb.get_top_faculty_by_keyword(selected_keyword)
+    faculty_data = mongodb.get_top_faculty_by_keyword(selected_keyword)
 
-        stats = mongodb.get_faculty_keyword_stats(selected_keyword)
+    stats = mongodb.get_faculty_keyword_stats(selected_keyword)
 
-        if stats:
-            stats_component = dbc.Row([
-                dbc.Col([
-                    dbc.Badge(f"Total Faculty: {stats.get('total_faculty', 0)}", color = "info", className = "me-2"),
-                    dbc.Badge(f"Avg Score: {stats.get('avg_score', 0)}", color = "secondary", className = "me-2"),
-                    dbc.Badge(f"Max Score: {stats.get('max_score', 0)}", color = "success", className = "me-2"),
-                    dbc.Badge(f"Min Score: {stats.get('min_score', 0)}", color = "warning")
-                ])
+    if stats:
+        stats_component = dbc.Row([
+            dbc.Col([
+                dbc.Badge(f"Total Faculty: {stats.get('total_faculty', 0)}", color = "info", className = "me-2"),
+                dbc.Badge(f"Avg Score: {stats.get('avg_score', 0)}", color = "secondary", className = "me-2"),
+                dbc.Badge(f"Max Score: {stats.get('max_score', 0)}", color = "success", className = "me-2"),
+                dbc.Badge(f"Min Score: {stats.get('min_score', 0)}", color = "warning")
             ])
-        else:
-            stats_component = ""
+        ])
+    else:
+        stats_component = ""
 
-        return faculty_data, stats_component
-
-    except Exception as e:
-        print(f"Error updating faculty by keyword: {e}")
-        traceback.print_exc()
-        return [], dbc.Alert("Error loading faculty data", color = "danger")
+    return faculty_data, stats_component
 
 # Widget 6: Keyword Popularity Across Universities (MongoDB)
 @callback(
     Output('viz-keyword-dropdown', 'options'),
     [Input('interval-component', 'n_intervals')]
 )
+
 def load_viz_keyword_dropdown(n):
-    try:
-        keywords = mongodb.get_publication_keywords()
-        if not keywords:
-            keywords = mongodb.get_all_keywords()
-        return [{'label': keyword, 'value': keyword} for keyword in keywords]
-    except Exception as e:
-        print(f"Error loading visualization keywords: {e}")
-        return []
+    keywords = mongodb.get_publication_keywords()
+    if not keywords:
+        keywords = mongodb.get_all_keywords()
+    ret_list = []
+    for keyword in keywords:
+        ret_list += [{'label': keyword, 'value': keyword}]
+    return ret_list
 
 @callback(
     [Output('viz-tab-content', 'children'),
@@ -548,6 +509,7 @@ def load_viz_keyword_dropdown(n):
     [Input('viz-keyword-dropdown', 'value'),
      Input('viz-tabs', 'active_tab')]
 )
+
 def update_keyword_popularity_visualization(selected_keyword, active_tab):
     if not selected_keyword:
         return html.Div("Please select a keyword to view data."), ""
