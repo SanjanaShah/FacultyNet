@@ -6,7 +6,7 @@ from mysql.connector import errorcode
 def db_connect():
     try:
         cnx = mysql.connector.connect(user='root', 
-                                      password='test_root', 
+                                      password='MyNewSecurePass123!', 
                                       database='academicworld')
     except mysql.connector.Error as err:
         if err.errno == errorcode.ER_ACCESS_DENIED_ERROR:
@@ -138,7 +138,6 @@ def get_university_faculty_counts():
         """
         data_cursor.execute(sql_query)
         data = data_cursor.fetchall()
-        # Reverse the order so highest faculty count appears at top of horizontal bar chart
         process_data = [{'university': row[0], 'faculty_count': row[1]} for row in reversed(data)]
         db.close()
         return process_data
@@ -175,12 +174,10 @@ def update_faculty_research_interest(faculty_id, new_interest):
         db = db_connect()
         data_cursor = db.cursor()
         
-        # Clean the input by removing any 'Research Area:' prefix and extra whitespace
         clean_interest = new_interest.strip()
         if clean_interest.startswith('Research Area:'):
             clean_interest = clean_interest[14:].strip()
         
-        # Update the research_interest field in the faculty table
         update_query = "UPDATE faculty SET research_interest = %s WHERE id = %s;"
         data_cursor.execute(update_query, (clean_interest, faculty_id))
         
