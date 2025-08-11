@@ -147,6 +147,7 @@ def get_faculty_list():
 def get_faculty_research_interest(faculty_id):
     db = db_connect()
     data_cursor = db.cursor(dictionary=True)
+    # Prepared statements, prevents SQL insertion -> Database technique 3
     data_cursor.execute("SELECT research_interest FROM faculty WHERE id = %s;", (faculty_id,))
     result = data_cursor.fetchone()
     db.close()
