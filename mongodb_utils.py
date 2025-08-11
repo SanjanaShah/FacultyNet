@@ -19,7 +19,7 @@ def get_all_keywords():
     return sorted(ret_list)
 
 # Get top faculty by keyword (Widget 5)
-def get_top_faculty_by_keyword(keyword, limit=10):
+def get_top_faculty_by_keyword(keyword, limit = 10):
     db = mongo_connect()
     pipeline = [
         {"$match": {"keywords.name": keyword}},
@@ -177,7 +177,7 @@ def get_keyword_publication_stats(keyword):
         }
     return {}
 
-def get_keyword_popularity_via_faculty(keyword, limit=15):
+def get_keyword_popularity_via_faculty(keyword, limit = 15):
     db = mongo_connect()
     pipeline = [
         {"$match": {"keywords.name": keyword}},

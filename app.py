@@ -102,24 +102,24 @@ app.layout = dbc.Container([
                         dbc.Label("Select Faculty:"),
                         dcc.Dropdown(
                             id = "faculty-dropdown",
-                            placeholder = "Select a faculty member...",
+                            placeholder = "Select a faculty member",
                             searchable = True,
                             optionHeight = 50
                         ),
                         html.Div([
                             html.Strong("Current Research Interest: "),
-                            html.Span(id = "current-research-interest", className = "ms-2")
+                            html.Span(id = "current-research-interest")
                         ], className = "mb-3 p-2 bg-light rounded"),
                         dbc.Label("New Research Interest:"),
                         dbc.Input(
                             id = "new-research-interest", 
                             type = "text", 
-                            placeholder = "Enter new research interest/keyword...",
+                            placeholder = "Enter new research interest/keyword",
                             className = "mb-2"
                         ),
                         dbc.Button("Update Research Interest", id = "update-interest-btn", color = "warning", n_clicks = 0)
                     ]),
-                    html.Div(id = "update-interest-result", className = "mt-2")
+                    html.Div(id = "update-interest-result")
                 ])
             ])
         ], width = 6),
@@ -136,19 +136,19 @@ app.layout = dbc.Container([
                         dbc.Label("Select Faculty:"),
                         dcc.Dropdown(
                             id = "faculty-university-dropdown",
-                            placeholder = "Select a faculty member...",
+                            placeholder = "Select a faculty member",
                             className = "mb-2",
                             searchable = True,
                             optionHeight = 50
                         ),
                         html.Div([
                             html.Strong("Current University: "),
-                            html.Span(id = "current-university", className = "ms-2")
+                            html.Span(id = "current-university")
                         ], className = "mb-3 p-2 bg-light rounded"),
                         dbc.Label("New University:"),
                         dcc.Dropdown(
                             id = "new-university",
-                            placeholder = "Select a university...",
+                            placeholder = "Select a university",
                             className = "mb-2"
                         ),
                         dbc.Button("Update University", 
@@ -157,7 +157,7 @@ app.layout = dbc.Container([
                                  n_clicks = 0,
                                  className = "w-100")
                     ]),
-                    html.Div(id = "update-university-result", className = "mt-2")
+                    html.Div(id = "update-university-result")
                 ])
             ])
         ], width = 6),
@@ -176,7 +176,7 @@ app.layout = dbc.Container([
                         dbc.Label("Select Research Keyword:"),
                         dcc.Dropdown(
                             id = 'keyword-dropdown',
-                            placeholder = "Select a research keyword...",
+                            placeholder = "Select a research keyword",
                             className = "mb-3",
                             searchable = True
                         ),
@@ -249,7 +249,7 @@ app.layout = dbc.Container([
                         dbc.Label("Select Research Keyword:"),
                         dcc.Dropdown(
                             id = 'viz-keyword-dropdown',
-                            placeholder = "Select a keyword to visualize...",
+                            placeholder = "Select a keyword to visualize",
                             className = "mb-3",
                             searchable = True
                         ),
@@ -263,7 +263,7 @@ app.layout = dbc.Container([
                 ])
             ])
         ], width = 6),
-    ], className = "mb-4"),
+    ]),
 
     # Widget 7: University Keyword Clusters Visualization (Neo4j)
     dbc.Row([
@@ -280,12 +280,11 @@ app.layout = dbc.Container([
                                 dbc.Label("Select Research Keyword:"),
                                 dcc.Dropdown(
                                     id = 'cluster-keyword-dropdown',
-                                    placeholder = "Select a keyword to cluster universities...",
+                                    placeholder = "Select a keyword to cluster universities",
                                     searchable = True
                                 )
                             ], width = 12),
                         ]),
-                        
                         html.Div(id = "university-cluster-content")
                     ])
                 ])
@@ -770,10 +769,9 @@ def update_university_clustering_content(selected_keyword):
     return tab_content
 
 if __name__ == '__main__':
-    print("Starting Dash app...")
-    print("Try accessing the app at:")
-    print("- http://localhost:8050")
-    print("- http://127.0.0.1:8050")
+    print("Starting Dash, use:")
+    print(" - http://localhost:8050")
+    print(" - http://127.0.0.1:8050")
 
     mysql.add_year_check_constraint()
 
