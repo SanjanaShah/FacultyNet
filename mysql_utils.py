@@ -166,6 +166,7 @@ def update_faculty_research_interest(faculty_id, new_interest):
     if clean_interest.startswith('Research Area:'):
         clean_interest = clean_interest[14:].strip()
     
+    # Database Technique 3 - Prepared Statements
     update_query = "UPDATE faculty SET research_interest = %s WHERE id = %s;"
     cursor.execute(update_query, (clean_interest, faculty_id))
     

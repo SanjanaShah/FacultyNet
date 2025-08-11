@@ -8,7 +8,7 @@ The target users are faculty members of universities who are interested in under
 The objective of this project is to allow faculty members to edit their own research interests and understand which faculties and universities best align with their research interests.
 
 ## Demo
-[LINK]
+You can find the demo [here](https://mediaspace.illinois.edu/media/t/1_otwdw3xj).
 
 ## Installation
 Prerequisites: To run this project, you will need to have Python installed on your system. You will also need to have a MySQL database, a MongoDB database, and Neo4j database set up. The dataset 'academicworld' needs to be loaded in all three databases. The project uses Dash, Plotly, and Dash Bootstrap Components for the frontend, and NetworkX for the backend.
@@ -75,6 +75,7 @@ Location: `mysql_utils.py` in the `add_year_check_constraint()` function
 ```python
 try:
     db.commit()
+    # ...
 except mysql.connector.Error as err:
     print("Error:", err)
     db.rollback()
@@ -84,9 +85,8 @@ except mysql.connector.Error as err:
 We're using parameterized queries to prevent SQL injection.
 Example from `mysql_utils.py`:
 ```python
-cursor.execute("""
-    SELECT research_interest FROM faculty WHERE id = %s;
-""", (faculty_id,))
+update_query = "UPDATE faculty SET research_interest = %s WHERE id = %s;"
+cursor.execute(update_query, (clean_interest, faculty_id))
 ```
 
 ## Contributions
