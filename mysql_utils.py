@@ -1,4 +1,4 @@
-# mysql
+# mysql_utils.py
 import mysql.connector
 from mysql.connector import errorcode
 

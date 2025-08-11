@@ -71,12 +71,12 @@ app.layout = dbc.Container([
                                 'color': 'white',
                                 'fontWeight': 'bold'
                             },
-                            page_size=10
+                            page_size = 10
                         )
                     ])
                 ])
             ])
-        ], width=6),
+        ], width = 6),
 
         # Widget 2: University Faculty Distribution
         dbc.Col([
@@ -111,8 +111,8 @@ app.layout = dbc.Container([
                         ),
                         html.Div([
                             html.Strong("Current Research Interest: "),
-                            html.Span(id="current-research-interest", className="ms-2")
-                        ], className="mb-3 p-2 bg-light rounded"),
+                            html.Span(id = "current-research-interest", className = "ms-2")
+                        ], className = "mb-3 p-2 bg-light rounded"),
                         dbc.Label("New Research Interest:"),
                         dbc.Input(
                             id = "new-research-interest", 
@@ -125,45 +125,45 @@ app.layout = dbc.Container([
                     html.Div(id = "update-interest-result", className = "mt-2")
                 ])
             ])
-        ], width=6),
+        ], width = 6),
 
         # Widget 4: Update Faculty University (MySQL)
         dbc.Col([
             dbc.Card([
                 dbc.CardHeader([
-                    html.H4("Update Faculty University", className="text-center mb-0"),
-                    html.Small("(Data from MYSQL)", className="text-muted")
+                    html.H4("Update Faculty University", className = "text-center mb-0"),
+                    html.Small("(Data from MYSQL)", className = "text-muted")
                 ]),
                 dbc.CardBody([
                     dbc.Form([
                         dbc.Label("Select Faculty:"),
                         dcc.Dropdown(
-                            id="faculty-university-dropdown",
-                            placeholder="Select a faculty member...",
-                            className="mb-2",
-                            searchable=True,
-                            optionHeight=50
+                            id = "faculty-university-dropdown",
+                            placeholder = "Select a faculty member...",
+                            className = "mb-2",
+                            searchable = True,
+                            optionHeight = 50
                         ),
                         html.Div([
                             html.Strong("Current University: "),
-                            html.Span(id="current-university", className="ms-2")
-                        ], className="mb-3 p-2 bg-light rounded"),
+                            html.Span(id = "current-university", className = "ms-2")
+                        ], className = "mb-3 p-2 bg-light rounded"),
                         dbc.Label("New University:"),
                         dcc.Dropdown(
-                            id="new-university",
-                            placeholder="Select a university...",
-                            className="mb-2"
+                            id = "new-university",
+                            placeholder = "Select a university...",
+                            className = "mb-2"
                         ),
                         dbc.Button("Update University", 
-                                 id="update-university-btn", 
-                                 color="primary", 
-                                 n_clicks=0,
-                                 className="w-100")
+                                 id = "update-university-btn", 
+                                 color = "primary", 
+                                 n_clicks = 0,
+                                 className = "w-100")
                     ]),
-                    html.Div(id="update-university-result", className="mt-2")
+                    html.Div(id = "update-university-result", className = "mt-2")
                 ])
             ])
-        ], width=6),
+        ], width = 6),
     ], className = "mb-4"),
 
     dbc.Row([
@@ -268,13 +268,13 @@ app.layout = dbc.Container([
         ], width = 6),
     ], className = "mb-4"),
 
-    # Widget 7: University Keyword Clusters Visualization (Neo4j) - SIMPLIFIED
+    # Widget 7: University Keyword Clusters Visualization (Neo4j)
     dbc.Row([
         dbc.Col([
             dbc.Card([
                 dbc.CardHeader([
-                    html.H4("University Keyword Clusters", className="text-center mb-0"),
-                    html.Small("(Data from Neo4j)", className="text-muted")
+                    html.H4("University Keyword Clusters", className = "text-center"),
+                    html.Small("(Data from Neo4j)", className = "text-muted")
                 ]),
                 dbc.CardBody([
                     html.Div([
@@ -282,25 +282,24 @@ app.layout = dbc.Container([
                             dbc.Col([
                                 dbc.Label("Select Research Keyword:"),
                                 dcc.Dropdown(
-                                    id='cluster-keyword-dropdown',
-                                    placeholder="Select a keyword to cluster universities...",
-                                    searchable=True
+                                    id = 'cluster-keyword-dropdown',
+                                    placeholder = "Select a keyword to cluster universities...",
+                                    searchable = True
                                 )
-                            ], width=12),
-                        ], className="mb-3"),
+                            ], width = 12),
+                        ]),
                         
-                        # Just the network visualization, no tabs or rankings
-                        html.Div(id="university-cluster-content")
+                        html.Div(id = "university-cluster-content")
                     ])
                 ])
             ])
-        ], width=12),
-    ], className="mb-4"),
+        ], width = 12),
+    ]),
 
-    # Auto-refresh interval
+    # Auto-refresh every 30 sec
     dcc.Interval(
         id = 'interval-component',
-        interval = 30*1000,  # Update every 30 seconds
+        interval = 30 * 1000,
         n_intervals = 0
     )
 ], fluid = True)
@@ -343,9 +342,9 @@ def update_university_chart(n):
                      labels = {'faculty_count': 'Number of Faculty', 'university': 'University'})
         
         fig.update_layout(
-            height=500,
-            xaxis_tickangle=-60,
-            xaxis={'categoryorder': 'total descending'}
+            height = 500,
+            xaxis_tickangle = -60,
+            xaxis = {'categoryorder': 'total descending'}
         )
         return fig
     else:
@@ -377,7 +376,7 @@ def update_current_research_interest(faculty_id):
 
 @callback(
     [Output('update-interest-result', 'children'),
-     Output('current-research-interest', 'children', allow_duplicate=True)],
+     Output('current-research-interest', 'children', allow_duplicate = True)],
     [Input('update-interest-btn', 'n_clicks')],
     [State('faculty-dropdown', 'value'),
      State('new-research-interest', 'value')],
@@ -433,7 +432,7 @@ def load_university_dropdown(n):
 
 @callback(
     [Output('update-university-result', 'children'),
-     Output('current-university', 'children', allow_duplicate=True)],
+     Output('current-university', 'children', allow_duplicate = True)],
     [Input('update-university-btn', 'n_clicks')],
     [State('faculty-university-dropdown', 'value'),
      State('new-university', 'value')],
@@ -447,9 +446,9 @@ def update_faculty_university_callback(n_clicks, faculty_id, university_id):
     success = mysql.update_faculty_university(faculty_id, university_id)
     if success:
         updated_university = mysql.get_faculty_university(faculty_id)
-        return dbc.Alert("University updated successfully!", color="success"), updated_university
+        return dbc.Alert("University updated successfully!", color = "success"), updated_university
     else:
-        return dbc.Alert("Failed to update university", color="danger"), dash.no_update
+        return dbc.Alert("Failed to update university", color = "danger"), dash.no_update
 
 # Widget 5: Top Faculty by Keyword (MongoDB)
 @callback(
@@ -477,9 +476,9 @@ def update_faculty_by_keyword(selected_keyword):
     if stats:
         stats_component = dbc.Row([
             dbc.Col([
-                dbc.Badge(f"Total Faculty: {stats.get('total_faculty', 0)}", color = "info", className = "me-2"),
-                dbc.Badge(f"Avg Score: {stats.get('avg_score', 0)}", color = "secondary", className = "me-2"),
-                dbc.Badge(f"Max Score: {stats.get('max_score', 0)}", color = "success", className = "me-2"),
+                dbc.Badge(f"Total Faculty: {stats.get('total_faculty', 0)}", color = "info"),
+                dbc.Badge(f"Avg Score: {stats.get('avg_score', 0)}", color = "secondary"),
+                dbc.Badge(f"Max Score: {stats.get('max_score', 0)}", color = "success"),
                 dbc.Badge(f"Min Score: {stats.get('min_score', 0)}", color = "warning")
             ])
         ])
@@ -514,137 +513,127 @@ def update_keyword_popularity_visualization(selected_keyword, active_tab):
     if not selected_keyword:
         return html.Div("Please select a keyword to view data."), ""
 
-    try:
-        data = mongodb.get_keyword_popularity_by_university(selected_keyword)
-        if not data:
-            data = mongodb.get_keyword_popularity_via_faculty(selected_keyword)
-            data_source = "faculty"
-        else:
-            data_source = "publications"
+    data = mongodb.get_keyword_popularity_by_university(selected_keyword)
+    if not data:
+        data = mongodb.get_keyword_popularity_via_faculty(selected_keyword)
+        data_source = "faculty"
+    else:
+        data_source = "publications"
+
+    if data_source == "publications":
+        stats = mongodb.get_keyword_publication_stats(selected_keyword)
+    else:
+        stats = {}
+
+    if stats:
+        stats_component = dbc.Row([
+            dbc.Col([
+                dbc.Badge(f"Total Publications: {stats.get('total_publications')}", color = "info"),
+                dbc.Badge(f"Universities: {stats.get('unique_universities')}", color = "secondary"),
+                dbc.Badge(f"Total Citations: {stats.get('total_citations')}", color = "success"),
+                dbc.Badge(f"Avg Year: {stats.get('avg_year')}", color = "warning")
+            ])
+        ])
+    else:
+        stats_component = dbc.Alert(f"Showing data based on {data_source}", color = "info")
+
+    if not data:
+        return dbc.Alert("No data found for this keyword.", color = "warning"), stats_component
+
+    if active_tab == "bar-chart":
+        df = pd.DataFrame(data)
 
         if data_source == "publications":
-            stats = mongodb.get_keyword_publication_stats(selected_keyword)
+            y_column = 'publication_count'
+            y_label = 'Number of Publications'
+            title = f"Publications containing '{selected_keyword}' by University"
         else:
-            stats = {}
+            y_column = 'faculty_count'
+            y_label = 'Number of Faculty'
+            title = f"Faculty researching '{selected_keyword}' by University"
 
-        if stats:
-            stats_component = dbc.Row([
-                dbc.Col([
-                    dbc.Badge(f"Total Publications: {stats.get('total_publications', 0)}", color = "info", className = "me-2"),
-                    dbc.Badge(f"Universities: {stats.get('unique_universities', 0)}", color = "secondary", className = "me-2"),
-                    dbc.Badge(f"Total Citations: {stats.get('total_citations', 0)}", color = "success", className = "me-2"),
-                    dbc.Badge(f"Avg Year: {stats.get('avg_year', 0)}", color = "warning")
-                ])
-            ])
+        fig = px.bar(
+            df,
+            x = 'university',
+            y = y_column,
+            title = title,
+            labels = {'university': 'University', y_column: y_label},
+            color = y_column,
+            color_continuous_scale = 'viridis'
+        )
+
+        fig.update_layout(
+            height = 600,
+            showlegend = False,
+            xaxis = {'categoryorder': 'total descending'}
+        )
+
+        content = dcc.Graph(figure = fig)
+
+    else:
+        if data_source == "publications":
+            columns = [
+                {'name': 'Rank', 'id': 'rank', 'type': 'numeric'},
+                {'name': 'University', 'id': 'university'},
+                {'name': 'Publications', 'id': 'publication_count', 'type': 'numeric'},
+                {'name': 'Avg Score', 'id': 'avg_keyword_score', 'type': 'numeric'}
+            ]
         else:
-            stats_component = dbc.Alert(f"Showing data based on {data_source}", color = "info", className = "mb-0")
+            columns = [
+                {'name': 'Rank', 'id': 'rank', 'type': 'numeric'},
+                {'name': 'University', 'id': 'university'},
+                {'name': 'Faculty Count', 'id': 'faculty_count', 'type': 'numeric'},
+                {'name': 'Avg Score', 'id': 'avg_score', 'type': 'numeric'}
+            ]
 
-        if not data:
-            return dbc.Alert("No data found for this keyword.", color = "warning"), stats_component
-
-        if active_tab == "bar-chart":
-            df = pd.DataFrame(data)
-
-            if data_source == "publications":
-                y_column = 'publication_count'
-                y_label = 'Number of Publications'
-                title = f"Publications containing '{selected_keyword}' by University"
-            else:
-                y_column = 'faculty_count'
-                y_label = 'Number of Faculty'
-                title = f"Faculty researching '{selected_keyword}' by University"
-
-            fig = px.bar(
-                df,
-                x = 'university',
-                y = y_column,
-                title = title,
-                labels = {'university': 'University', y_column: y_label},
-                color = y_column,
-                color_continuous_scale = 'viridis'
-            )
-
-            fig.update_layout(
-                height = 600,
-                showlegend = False,
-                xaxis = {'categoryorder': 'total descending'}
-            )
-
-            content = dcc.Graph(figure = fig)
-
-        else:
-            if data_source == "publications":
-                columns = [
-                    {'name': 'Rank', 'id': 'rank', 'type': 'numeric'},
-                    {'name': 'University', 'id': 'university'},
-                    {'name': 'Publications', 'id': 'publication_count', 'type': 'numeric'},
-                    {'name': 'Avg Score', 'id': 'avg_keyword_score', 'type': 'numeric'}
-                ]
-            else:
-                columns = [
-                    {'name': 'Rank', 'id': 'rank', 'type': 'numeric'},
-                    {'name': 'University', 'id': 'university'},
-                    {'name': 'Faculty Count', 'id': 'faculty_count', 'type': 'numeric'},
-                    {'name': 'Avg Score', 'id': 'avg_score', 'type': 'numeric'}
-                ]
-
-            content = dash_table.DataTable(
-                data = data,
-                columns = columns,
-                style_cell = {'textAlign': 'left'},
-                style_data_conditional = [
-                    {
-                        'if': {'row_index': 0},
-                        'backgroundColor': '#FFD700',
-                        'color': 'black',
-                        'fontWeight': 'bold'
-                    },
-                    {
-                        'if': {'row_index': 1},
-                        'backgroundColor': '#C0C0C0',
-                        'color': 'black',
-                        'fontWeight': 'bold'
-                    },
-                    {
-                        'if': {'row_index': 2},
-                        'backgroundColor': '#CD7F32',
-                        'color': 'white',
-                        'fontWeight': 'bold'
-                    }
-                ],
-                style_header = {
-                    'backgroundColor': '#17a2b8',
-                    'color': 'white',
+        content = dash_table.DataTable(
+            data = data,
+            columns = columns,
+            style_cell = {'textAlign': 'left'},
+            style_data_conditional = [
+                {
+                    'if': {'row_index': 0},
+                    'backgroundColor': '#FFD700',
+                    'color': 'black',
                     'fontWeight': 'bold'
                 },
-                page_size = 15,
-                sort_action = "native"
-            )
+                {
+                    'if': {'row_index': 1},
+                    'backgroundColor': '#C0C0C0',
+                    'color': 'black',
+                    'fontWeight': 'bold'
+                },
+                {
+                    'if': {'row_index': 2},
+                    'backgroundColor': '#CD7F32',
+                    'color': 'white',
+                    'fontWeight': 'bold'
+                }
+            ],
+            style_header = {
+                'backgroundColor': '#17a2b8',
+                'color': 'white',
+                'fontWeight': 'bold'
+            },
+            page_size = 15,
+            sort_action = "native"
+        )
 
-        return content, stats_component
+    return content, stats_component
 
-    except Exception as e:
-        print(f"Error updating keyword popularity visualization: {e}")
-        traceback.print_exc()
-        error_msg = dbc.Alert("Error loading keyword popularity data", color = "danger")
-        return error_msg, ""
-
-# Widget 7: University Keyword Clusters Callbacks (Neo4j) - SIMPLIFIED
-
-# Load keywords available for clustering
+# Widget 7: University Keyword Clusters Callbacks (Neo4j)
 @callback(
     Output('cluster-keyword-dropdown', 'options'),
     [Input('interval-component', 'n_intervals')]
 )
-def load_cluster_keyword_dropdown(n):
-    try:
-        keywords = neo4j.get_available_keywords_for_clustering()
-        return [{'label': keyword, 'value': keyword} for keyword in keywords]
-    except Exception as e:
-        print(f"Error loading cluster keywords: {e}")
-        return []
 
-# Simplified callback for just the network visualization
+def load_cluster_keyword_dropdown(n):
+    keywords = neo4j.get_available_keywords_for_clustering()
+    ret_list = []
+    for keyword in keywords:
+        ret_list += [{'label': keyword, 'value': keyword}]
+    return ret_list
+
 @callback(
     Output('university-cluster-content', 'children'),
     [Input('cluster-keyword-dropdown', 'value')]
@@ -653,210 +642,135 @@ def load_cluster_keyword_dropdown(n):
 def update_university_clustering_content(selected_keyword):
     if not selected_keyword:
         return html.Div("Please select a keyword to view university clusters.")
+
+    university_data = neo4j.get_university_keyword_clusters(selected_keyword, 0.1, 20)
+    network_data = neo4j.get_university_keyword_network(selected_keyword, min_faculty=1)
+        
+    G = nx.Graph()
+        
+    keyword_id = f"keyword_{selected_keyword.lower().replace(' ', '_')}"
+    G.add_node(keyword_id, label = selected_keyword, type = 'keyword', size = 15)
     
-    try:
-        # Get university data for the keyword (using fixed min_score of 0.1)
-        university_data = neo4j.get_university_keyword_clusters(selected_keyword, 0.1, 20)
-        
-        if not university_data:
-            no_data_msg = dbc.Alert(f"No universities found for keyword '{selected_keyword}'.", color="warning")
-            return no_data_msg
-        
-        # Create network visualization
-        try:
-            network_data = neo4j.get_university_keyword_network(selected_keyword, min_faculty=1)
-            
-            if not network_data['nodes'] or len(network_data['nodes']) < 2:
-                tab_content = dbc.Alert("Not enough universities to create a network.", color="warning")
-            else:
-                # Create network graph using NetworkX for layout
-                G = nx.Graph()
-                
-                # Add keyword as a central node
-                keyword_id = f"keyword_{selected_keyword.lower().replace(' ', '_')}"
-                G.add_node(keyword_id, label=selected_keyword, type='keyword', size=15)
-                
-                # Add university nodes
-                for node in network_data['nodes']:
-                    G.add_node(node['id'], **node)
-                    # Connect each university to the keyword
-                    G.add_edge(keyword_id, node['id'], weight=node['avg_score'], type='keyword_connection')
-                
-                # Add similarity edges between universities
-                for edge in network_data['edges']:
-                    G.add_edge(edge['source'], edge['target'], weight=edge['weight'], type='similarity')
-                
-                # Use spring layout for positioning with the keyword at the center
-                if len(network_data['nodes']) > 1:
-                    pos = nx.spring_layout(G, k=3, iterations=50, center=[0.5, 0.5], scale=0.8)
-                    # Position the keyword at the center
-                    pos[keyword_id] = [0.5, 0.5]
-                else:
-                    pos = {network_data['nodes'][0]['id']: (0.4, 0.5), keyword_id: (0.6, 0.5)}
-                
-                # Create edge traces for different types of edges
-                similarity_edge_x = []
-                similarity_edge_y = []
-                keyword_edge_x = []
-                keyword_edge_y = []
-                
-                for edge in G.edges(data=True):
-                    source, target, data = edge
-                    if source in pos and target in pos:
-                        x0, y0 = pos[source]
-                        x1, y1 = pos[target]
-                        
-                        if data.get('type') == 'keyword_connection':
-                            keyword_edge_x.extend([x0, x1, None])
-                            keyword_edge_y.extend([y0, y1, None])
-                        else:  # similarity edge
-                            similarity_edge_x.extend([x0, x1, None])
-                            similarity_edge_y.extend([y0, y1, None])
-                
-                # Trace for similarity edges (between universities)
-                similarity_edge_trace = go.Scatter(
-                    x=similarity_edge_x, y=similarity_edge_y,
-                    line=dict(width=1, color='#888'),
-                    hoverinfo='none',
-                    mode='lines',
-                    name='University Similarity'
-                )
-                
-                keyword_edge_trace = go.Scatter(
-                    x=keyword_edge_x, y=keyword_edge_y,
-                    line=dict(width=1, color='#FF7F0E', dash='dot'),
-                    hoverinfo='none',
-                    mode='lines',
-                    name='Keyword Connection'
-                )
-                univ_x = []
-                univ_y = []
-                univ_text = []
-                univ_size = []
-                univ_color = []
-                
-                keyword_x = []
-                keyword_y = []
-                keyword_text = []
-                
-                for node_id, node_data in G.nodes(data=True):
-                    if node_id == keyword_id:
-                        # keyword node
-                        x, y = pos[node_id]
-                        keyword_x.append(x)
-                        keyword_y.append(y)
-                        keyword_text.append(f"<b>Keyword:</b> {node_data['label']}")
-                    else:
-                        # university node
-                        x, y = pos[node_id]
-                        univ_x.append(x)
-                        univ_y.append(y)
-                        univ_text.append(
-                            f"<b>{node_data['label']}</b><br>"
-                            f"Faculty: {node_data.get('faculty_count', 'N/A')}<br>"
-                        )
-                        univ_size.append(max(25, min(100, node_data.get('size', 1) * 5)))
-                        univ_color.append('green')
-                
-                univ_trace = go.Scatter(
-                    x=univ_x, y=univ_y,
-                    mode='markers+text',
-                    hoverinfo='text',
-                    text=[node['label'] for node in network_data['nodes'] if node['id'] in pos],
-                    textposition="middle center",
-                    textfont=dict(size=12, color='black'),
-                    hovertext=univ_text,
-                    name='Universities',
-                    marker=dict(
-                        size=univ_size,
-                        line=dict(width=3, color='white')
-                    )
-                )
-                
-                # Keyword node trace
-                keyword_trace = go.Scatter(
-                    x=keyword_x, y=keyword_y,
-                    mode='markers+text',
-                    hoverinfo='text',
-                    text=[selected_keyword],
-                    textposition="top center",
-                    textfont=dict(size=16, color='black', weight='bold'),  # Increased from 14 to 16
-                    hovertext=keyword_text,
-                    name='Keyword',
-                    marker=dict(
-                        symbol='diamond',
-                        size=40,  # Increased from 30 to 40
-                        color='#FF7F0E',  # Orange color for keyword
-                        line=dict(width=3, color='black')  # Increased from 2 to 3
-                    )
-                )
-                
-                # Create the figure with all traces
-                fig = go.Figure(data=[similarity_edge_trace, keyword_edge_trace, univ_trace, keyword_trace],
-                               layout=go.Layout(
-                                    title=dict(
-                                        text=f'University Clusters for "{selected_keyword}"<br><sub>Showing {len(network_data["nodes"])} universities with {len(network_data["edges"])} similarity connections</sub>',
-                                        font=dict(size=18)  # Increased from 16 to 18
-                                    ),
-                                    showlegend=False,
-                                    hovermode='closest',
-                                    margin=dict(b=20,l=5,r=5,t=40),
-                                    annotations=[
-                                        dict(
-                                            text=(
-                                                "<b>Network Legend:</b><br>"
-                                                "• Diamond node = Selected keyword<br>"
-                                                "• Circle nodes = Universities (size = total score)<br>"
-                                                "• Orange dotted lines = Connections to keyword<br>"
-                                                "• Gray lines = Similarity between universities"
-                                            ),
-                                            showarrow=False,
-                                            xref="paper", yref="paper",
-                                            x=0.005, y=-0.05,
-                                            xanchor='left', yanchor='top',
-                                            font=dict(size=12),  # Increased from 11 to 12
-                                            align='left',
-                                            bgcolor='rgba(255,255,255,0.8)',
-                                            borderpad=4,
-                                            borderwidth=1,
-                                            bordercolor='#DDD'
-                                        )
-                                    ],
-                                    xaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
-                                    yaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
-                                    height=700,
-                                    plot_bgcolor='rgba(240,240,240,0.8)'
-                                    ))
-                
-                tab_content = dcc.Graph(figure=fig, config={'displayModeBar': True})
-                
-        except Exception as e:
-            print(f"Error creating network visualization: {e}")
-            # Fallback to showing data as cards
-            cards = []
-            for i, uni in enumerate(university_data[:10]):
-                color = "danger" if i == 0 else "warning" if i == 1 else "success" if i == 2 else "primary"
-                card = dbc.Card([
-                    dbc.CardBody([
-                        html.H5(uni['institute'], className="card-title"),
-                        html.P([
-                            f"Faculty: {uni['faculty_count']} | ",
-                        ], className="card-text")
-                    ])
-                ], color=color, outline=True, className="mb-2")
-                cards.append(card)
-            
-            tab_content = html.Div([
-                dbc.Alert("Network visualization unavailable. Showing university cards instead.", color="info"),
-                html.Div(cards)
-            ])
-        
-        return tab_content
+    for node in network_data['nodes']:
+        G.add_node(node['id'], **node)
+        G.add_edge(keyword_id, node['id'], weight = node['avg_score'], type = 'keyword_connection')
+
+    for edge in network_data['edges']:
+        G.add_edge(edge['source'], edge['target'], weight = edge['weight'], type = 'similarity')
     
-    except Exception as e:
-        print(f"Error updating university clustering content: {e}")
-        traceback.print_exc()
-        return dbc.Alert("Error loading university clustering data", color="danger")
+    if len(network_data['nodes']) > 1:
+        pos = nx.spring_layout(G, k = 3, iterations = 50, center = [0.5, 0.5], scale = 0.8)
+        pos[keyword_id] = [0.5, 0.5]
+    else:
+        pos = {network_data['nodes'][0]['id']: (0.4, 0.5), keyword_id: (0.6, 0.5)}
+    
+    similarity_edge_x = []
+    similarity_edge_y = []
+    keyword_edge_x = []
+    keyword_edge_y = []
+    
+    for edge in G.edges(data = True):
+        source, target, data = edge
+        if source in pos and target in pos:
+            x0, y0 = pos[source]
+            x1, y1 = pos[target]
+            
+            if data.get('type') == 'keyword_connection':
+                keyword_edge_x.extend([x0, x1, None])
+                keyword_edge_y.extend([y0, y1, None])
+            else: # similarity edge
+                similarity_edge_x.extend([x0, x1, None])
+                similarity_edge_y.extend([y0, y1, None])
+    
+    similarity_edge_trace = go.Scatter(
+        x = similarity_edge_x, y = similarity_edge_y,
+        line = dict(width = 1, color = '#888'),
+        hoverinfo = 'none',
+        mode = 'lines',
+        name = 'University Similarity'
+    )
+    
+    keyword_edge_trace = go.Scatter(
+        x = keyword_edge_x, y = keyword_edge_y,
+        line = dict(width = 1, color = '#FF7F0E', dash = 'dot'),
+        hoverinfo = 'none',
+        mode = 'lines',
+        name = 'Keyword Connection'
+    )
+    univ_x = []
+    univ_y = []
+    univ_text = []
+    univ_size = []
+    univ_color = []
+    
+    keyword_x = []
+    keyword_y = []
+    keyword_text = []
+    
+    for node_id, node_data in G.nodes(data = True):
+        if node_id == keyword_id:
+            x, y = pos[node_id]
+            keyword_x.append(x)
+            keyword_y.append(y)
+            keyword_text.append(f"<b>Keyword:</b> {node_data['label']}")
+        else:
+            x, y = pos[node_id]
+            univ_x.append(x)
+            univ_y.append(y)
+            univ_text.append(
+                f"<b>{node_data['label']}</b><br>"
+                f"Faculty: {node_data.get('faculty_count', 'N/A')}<br>"
+            )
+            univ_size.append(max(25, min(100, node_data.get('size', 1) * 5)))
+            univ_color.append('green')
+    
+    univ_trace = go.Scatter(
+        x = univ_x, y = univ_y,
+        mode = 'markers+text',
+        hoverinfo = 'text',
+        text = [node['label'] for node in network_data['nodes'] if node['id'] in pos],
+        textposition = "middle center",
+        textfont = dict(size = 12, color = 'black'),
+        hovertext = univ_text,
+        name = 'Universities',
+        marker = dict(
+            size = univ_size,
+            line = dict(width = 3, color = 'white')
+        )
+    )
+    keyword_trace = go.Scatter(
+        x = keyword_x, y = keyword_y,
+        mode = 'markers+text',
+        hoverinfo = 'text',
+        text = [selected_keyword],
+        textposition = "top center",
+        textfont = dict(size = 16, color = 'black', weight = 'bold'),
+        hovertext = keyword_text,
+        name = 'Keyword',
+        marker = dict(
+            symbol = 'diamond',
+            size = 40,
+            color = '#FF7F0E',
+            line = dict(width = 3, color = 'black')
+        )
+    )
+    fig = go.Figure(data = [similarity_edge_trace, keyword_edge_trace, univ_trace, keyword_trace],
+                    layout = go.Layout(
+                        title = dict(
+                            text = f'University Clusters for "{selected_keyword}"<br><sub>Showing {len(network_data["nodes"])} universities with {len(network_data["edges"])} similarity connections</sub>',
+                            font = dict(size = 18)
+                        ),
+                        showlegend = False,
+                        hovermode = 'closest',
+                        margin = dict(b = 20, l = 5, r = 5, t = 40),
+                        xaxis = dict(showgrid = False, zeroline = False, showticklabels = False),
+                        yaxis = dict(showgrid = False, zeroline = False, showticklabels = False),
+                        height = 700,
+                        plot_bgcolor = 'rgba(240, 240, 240, 0.8)'
+                    ))
+    
+    tab_content = dcc.Graph(figure = fig, config = {'displayModeBar': True})
+    return tab_content
 
 if __name__ == '__main__':
     print("Starting Dash app...")
@@ -866,4 +780,4 @@ if __name__ == '__main__':
 
     mysql.add_year_check_constraint()
 
-    app.run(debug = True, host = '127.0.0.1', port=8050)
+    app.run(debug = True, host = '127.0.0.1', port = 8050)
