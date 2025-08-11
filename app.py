@@ -1,25 +1,22 @@
 # dash 
 from dash import Dash, html, dash_table, dcc, callback, Output, Input, State 
-from dash.exceptions import PreventUpdate
 import plotly.express as px
 import plotly.graph_objects as go
 import dash_bootstrap_components as dbc
 import pandas as pd
 import networkx as nx
-from math import sqrt
 
 # utils
 import mysql_utils as mysql
 import mongodb_utils as mongodb
 import neo4j_utils as neo4j
-import traceback
 
 external_stylesheets = [dbc.themes.BOOTSTRAP]
 app = Dash(__name__, external_stylesheets = external_stylesheets)
 
 app.layout = dbc.Container([
     dbc.Row([
-        html.Div('Collaboration Tool for Students and Faculty Across Universities', className = "text-primary text-center fs-1")
+        html.Div('Collaboration Tool for Faculty Across Universities', className = "text-primary text-center fs-1")
     ]),
 
     dbc.Row([

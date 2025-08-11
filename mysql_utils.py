@@ -5,7 +5,7 @@ from mysql.connector import errorcode
 # Connect to the sql database
 def db_connect():
     cnx = mysql.connector.connect(user='root', 
-                                  password='MyNewSecurePass123!', 
+                                  password='test_root', 
                                   database='academicworld')
     return cnx
 
